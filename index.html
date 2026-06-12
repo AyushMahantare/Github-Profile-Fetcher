@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Fetcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>GitHub Profile Fetcher</h1>
+        <p class="subtitle">Enter a GitHub username to view their profile</p>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <input 
+                type="text" 
+                id="userInput" 
+                class="search-input" 
+                placeholder="Enter GitHub username..."
+                autocomplete="off"
+            >
+            <button id="searchBtn" class="search-btn">Search</button>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMsg" class="error-message"></div>
+
+        <!-- Profile Section -->
+        <div id="profileContainer" class="profile-container hidden">
+            
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <img id="avatar" class="avatar" src="" alt="User Avatar">
+                
+                <div class="profile-info">
+                    <h2 id="userName" class="user-name"></h2>
+                    <p id="userLogin" class="user-login"></p>
+                    <p id="userBio" class="user-bio"></p>
+                    <p id="userLocation" class="user-location">
+                        <span class="location-icon">📍</span>
+                        <span id="locationText"></span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="stats-container">
+                <div class="stat">
+                    <div class="stat-number" id="repoCount">0</div>
+                    <div class="stat-label">Repositories</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="followerCount">0</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="followingCount">0</div>
+                    <div class="stat-label">Following</div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <p><strong>Profile Created:</strong> <span id="createdAt"></span></p>
+                <p><strong>Last Updated:</strong> <span id="updatedAt"></span></p>
+            </div>
+
+            <!-- GitHub Link -->
+            <div class="github-link">
+                <a id="githubLink" target="_blank">View on GitHub</a>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
